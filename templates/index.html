@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Reading List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Reading List</h1>
+        <a href="{{ url_for('add_book') }}" class="btn">Add New Book</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                    <th>Goal Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.status }}</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: {{ book.progress }}%"></div>
+                        </div>
+                        {{ "%.1f" | format(book.progress) }}%
+                    </td>
+                    <td>{{ book.goal_date }}</td>
+                    <td>
+                        <a href="{{ url_for('update_book', id=book._id) }}" class="btn">Update</a>
+                        <a href="{{ url_for('delete_book', id=book._id) }}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
