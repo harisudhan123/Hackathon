@@ -1,22 +1,23 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #00d0ff;
+    background: #f0f4f8;
     margin: 0;
     padding: 0;
 }
 
 .container {
-    max-width: 800px;
-    margin: 20px auto;
+    width: 80%;
+    margin: auto;
+    background: #fff;
     padding: 20px;
-    background: #ff0000;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(255, 0, 217, 0.1).1);
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
 }
 
 h1 {
     text-align: center;
-    color: #55f155;
+    color: #333;
 }
 
 table {
@@ -25,71 +26,61 @@ table {
     margin-top: 20px;
 }
 
+table, th, td {
+    border: 1px solid #ddd;
+}
+
 th, td {
-    padding: 10px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
+    text-align: center;
+    padding: 12px;
 }
 
 th {
-    background-color: #ff00bb;
+    background: #007bff;
     color: white;
 }
 
-.progress-bar {
-    width: 100%;
-    background-color: #000000;
+.btn, .btn-edit, .btn-delete, .btn-back {
+    padding: 8px 12px;
+    border: none;
     border-radius: 5px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 20px;
-    background-color: #28a745;
+    text-decoration: none;
+    color: white;
+    margin: 5px;
 }
 
 .btn {
-    display: inline-block;
-    padding: 8px 16px;
-    margin: 5px;
-    background-color: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
+    background: #28a745;
 }
 
-.btn:hover {
-    background-color: #0056b3;
+.btn-edit {
+    background: #ffc107;
 }
 
-.btn-danger {
-    background-color: #dc3545;
+.btn-delete {
+    background: #dc3545;
 }
 
-.btn-danger:hover {
-    background-color: #c82333;
-}
-
-.btn-secondary {
-    background-color: #6c757d;
-}
-
-.btn-secondary:hover {
-    background-color: #5a6268;
+.btn-back {
+    background: #6c757d;
 }
 
 form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
 }
 
 label {
-    font-weight: bold;
+    margin-top: 10px;
 }
 
 input, select {
     padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 15px;
 }

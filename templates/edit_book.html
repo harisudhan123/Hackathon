@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Book</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>✏️ Edit Book</h1>
+    <form method="POST">
+        <label>Title:</label>
+        <input type="text" name="title" value="{{ book.title }}" required>
+        
+        <label>Author:</label>
+        <input type="text" name="author" value="{{ book.author }}" required>
+        
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="To-Read" {% if book.status == 'To-Read' %}selected{% endif %}>To-Read</option>
+            <option value="Reading" {% if book.status == 'Reading' %}selected{% endif %}>Reading</option>
+            <option value="Done" {% if book.status == 'Done' %}selected{% endif %}>Done</option>
+        </select>
+        
+        <label>Progress (%):</label>
+        <input type="number" name="progress" min="0" max="100" value="{{ book.progress }}" required>
+        
+        <label>Goal:</label>
+        <input type="text" name="goal" value="{{ book.goal }}">
+        
+        <button type="submit" class="btn">Update</button>
+        <a href="/" class="btn-back">⬅ Back</a>
+    </form>
+</div>
+</body>
+</html>

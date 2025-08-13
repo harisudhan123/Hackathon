@@ -1,63 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Reading List</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
-        <h1>Smart Reading List</h1>
-        <a href="{{ url_for('add_book') }}" class="btn">Add New Book</a>
-        <div class="filter">
-            <form method="GET">
-                <label for="status">Filter by Status:</label>
-                <select name="status" onchange="this.form.submit()">
-                    <option value="">All</option>
-                    <option value="to-read" {% if request.args.get('status') == 'to-read' %}selected{% endif %}>To Read</option>
-                    <option value="reading" {% if request.args.get('status') == 'reading' %}selected{% endif %}>Reading</option>
-                    <option value="done" {% if request.args.get('status') == 'done' %}selected{% endif %}>Done</option>
-                </select>
-            </form>
-        </div>
+        <h1>📚 Smart Reading List</h1>
+        <a href="/add" class="btn">➕ Add New Book</a>
         <table>
-            <thead>
-                <tr>
-                    <th><a href="?sort=title">Title</a></th>
-                    <th><a href="?sort=author">Author</a></th>
-                    <th>Status</th>
-                    <th>Progress</th>
-                    <th>Goal Date</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% if books %}
-                    {% for book in books %}
-                    <tr>
-                        <td>{{ book.title }}</td>
-                        <td>{{ book.author }}</td>
-                        <td>{{ book.status }}</td>
-                        <td>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: {{ book.progress|float }}%"></div>
-                            </div>
-                            {{ "%.1f" | format(book.progress|float) }}%
-                        </td>
-                        <td>{{ book.goal_date }}</td>
-                        <td>
-                            <a href="{{ url_for('update_book', id=book._id|string) }}" class="btn">Update</a>
-                            <a href="{{ url_for('delete_book', id=book._id|string) }}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <td colspan="6">No books found.</td>
-                    </tr>
-                {% endif %}
-            </tbody>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Progress</th>
+                <th>Goal</th>
+                <th>Actions</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.status }}</td>
+                <td>{{ book.progress }}%</td>
+                <td>{{ book.goal }}</td>
+                <td>
+                    <a href="/edit/{{ book._id }}" class="btn-edit">✏️</a>
+                    <a href="/delete/{{ book._id }}" class="btn-delete" onclick="return confirm('Delete this book?');">🗑️</a>
+                </td>
+            </tr>
+            {% endfor %}
         </table>
     </div>
 </body>
